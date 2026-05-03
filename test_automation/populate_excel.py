@@ -6,8 +6,9 @@ wb = openpyxl.Workbook()
 ws = wb.active
 ws.title = " Test cases" # The script expects this sheet name
 
-# Ensure headers for step 7
-headers = ['TC ID', 'Input length type', 'Input', 'Expected output', 'Actual output', 'Status', 'Singlish input types covered', 'Evidence or rationale for the input type covered']
+# Renaming 'Input' to 'Singlish Input' and 'Singlish input types covered' to 'Input Type'
+# to avoid confusion in the automation script's column detection.
+headers = ['TC ID', 'Input length type', 'Singlish Input', 'Expected output', 'Actual output', 'Status', 'Input Type', 'Evidence or rationale for the input type covered']
 for i, h in enumerate(headers, 1):
     ws.cell(row=1, column=i).value = h
 
@@ -119,4 +120,4 @@ for r_idx, row_data in enumerate(data, 2):
         ws.cell(row=r_idx, column=c_idx).value = value
 
 wb.save('c:/test_automation/test_automation/Assignment 1 - Test cases.xlsx')
-print("Created a NEW Excel file with 50 test cases.")
+print("Created a NEW Excel file with improved column names.")

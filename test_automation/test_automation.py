@@ -430,7 +430,7 @@ def run_test():
     status_col_idx = status_col_idx or _ensure_column(ws, header_row, header_values, status_col_name)
 
     rows_total = max(0, int(ws.max_row or 0) - header_row)
-    print(f"Starting Frontend-Only test with {rows_total} rows...")
+    print(f"Starting Frontend-Only test with {rows_total} rows...", flush=True)
 
     with sync_playwright() as p:
         # 2. Launch Browser
@@ -448,7 +448,7 @@ def run_test():
             except Exception:
                 pass
             page.wait_for_selector("textarea", timeout=max(1000, int(args.timeout_ms)))
-            print("Frontend loaded successfully.")
+            print("Frontend loaded successfully.", flush=True)
         except Exception as e:
             print(f"Error loading frontend: {e}")
             browser.close()
@@ -484,7 +484,7 @@ def run_test():
             )
             expected_sinhala = str(expected_value).strip() if expected_value is not None else ""
 
-            print(f"Testing [Row {row_index}]: {singlish_input}")
+            print(f"Testing [Row {row_index}]: {singlish_input}", flush=True)
 
             try:
                 _dismiss_overlays(page)
@@ -522,7 +522,7 @@ def run_test():
                 else:
                     status = "COLLECTED"
                 _set_cell_value(ws, row_index, status_col_idx, status)
-                print(f"  -> {status}")
+                print(f"  -> {status}", flush=True)
                 processed += 1
                 if args.save_every and int(args.save_every) > 0 and processed % int(args.save_every) == 0:
                     wb.save(args.output)
@@ -531,6 +531,7 @@ def run_test():
                 print(f"Error in UI interaction: {e}")
                 try:
                     _set_cell_value(ws, row_index, status_col_idx, "UI Error")
+                    wb.save(args.output)
                 except Exception:
                     pass
                 if args.save_every and int(args.save_every) > 0:
