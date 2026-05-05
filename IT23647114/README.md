@@ -12,7 +12,7 @@ This project contains automation scripts to test the accuracy of the Singlish to
 1. Clone the repository:
    ```bash
    git clone https://github.com/hansalakaubayasena-svg/IT23647114_Playwright_ITPM_project.git
-   cd test_automation
+   cd IT23647114
    ```
 2. Install dependencies:
    ```bash
@@ -23,11 +23,11 @@ This project contains automation scripts to test the accuracy of the Singlish to
 ### Execution
 To run the test automation and record results in the Excel file:
 ```bash
-python test_automation.py --excel "Assignment 1 - Test cases.xlsx" --url "https://www.pixelssuite.com/chat-translator" --wait-ms 5000 --type-delay-ms 80 --save-every 1
+python test_automation.py --excel "IT23647114.xlsx" --url "https://www.pixelssuite.com/chat-translator" --wait-ms 5000 --type-delay-ms 80 --save-every 1
 ```
 
 ### Files
-- `Assignment 1 - Test cases.xlsx`: The completed Excel file with 50 test cases.
+- `IT23647114.xlsx`: The completed Excel file with 50 test cases.
 - `test_automation.py`: The Playwright script for automation.
 - `README.md`: This instruction file.
 

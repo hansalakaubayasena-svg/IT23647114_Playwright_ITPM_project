@@ -169,26 +169,41 @@ def _find_column_index(header_values: list, requested_name: str | None, candidat
         if n and n not in norm_to_index:
             norm_to_index[n] = i
 
-    def match(name: str) -> int | None:
+    def match_exact(name: str) -> int | None:
+        n = _normalize_header(name)
+        return norm_to_index.get(n)
+
+    def match_fuzzy(name: str) -> int | None:
         n = _normalize_header(name)
         if not n:
             return None
-        if n in norm_to_index:
-            return norm_to_index[n]
         for i, v in indexed:
-            if n in _normalize_header(v) or _normalize_header(v) in n:
+            vn = _normalize_header(v)
+            if n == vn: # Exact
+                return i
+            if n in vn or vn in n: # Fuzzy
                 return i
         return None
 
+    # Step 1: Try exact matches for requested name
     if requested_name:
-        found = match(requested_name)
-        if found:
-            return found
+        found = match_exact(requested_name)
+        if found: return found
 
+    # Step 2: Try exact matches for all candidates
     for c in candidates:
-        found = match(c)
-        if found:
-            return found
+        found = match_exact(c)
+        if found: return found
+
+    # Step 3: Try fuzzy matches for requested name
+    if requested_name:
+        found = match_fuzzy(requested_name)
+        if found: return found
+
+    # Step 4: Try fuzzy matches for all candidates
+    for c in candidates:
+        found = match_fuzzy(c)
+        if found: return found
 
     return None
 
